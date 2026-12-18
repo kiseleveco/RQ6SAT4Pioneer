@@ -1,0 +1,5 @@
+parameter,value
+useMeasurement,TRUE
+useMeasurementValue,TRUE
+useMeasurementRangeGroup,TRUE
+useMeasurementValueAsConcept,TRUE

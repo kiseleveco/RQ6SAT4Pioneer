@@ -1,0 +1,22 @@
+Package: RQ6SAT4Pioneer
+Type: Package
+Title: RQ6 SAT4 Pioneer Study Package
+Version: 0.1.0
+Authors@R: person("A", "Kiselev", email = "a_kiselev@example.com", role = c("aut", "cre"))
+Description: Study package for the RQ6 SAT4 Pioneer study, built on UEHCoreAnalytics.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Imports:
+    UEHCoreAnalytics (>= 0.1.0),
+    DatabaseConnector,
+    CohortGenerator,
+    FeatureExtraction,
+    CohortDiagnostics,
+    CohortMethod,
+    SqlRender
+Remotes:
+    # TODO: pin the UEHCoreAnalytics remote, e.g. github::org/UEHCoreAnalytics
+Suggests:
+    testthat
+RoxygenNote: 7.2.3
