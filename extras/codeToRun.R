@@ -8,25 +8,32 @@ connectionDetails <- DatabaseConnector::createConnectionDetails(
   dbms = DBMS, user = USER, password = PASSWORD, server = SERVER, port = DB_PORT,
   pathToDriver = "/home/a_kiselev/Jdbc")
 
+cdmDatabaseSchema        <- "marketscan_ccaemdcr_prod_merged"         # read-only CDM
+vocabularyDatabaseSchema <- cdmDatabaseSchema                     # usually same as CDM
+cohortDatabaseSchema     <- "marketscan_ccaemdcr_aug2025_results" # write-enabled; needs read/write/delete
+cohortTable              <- "cohortRQ6"
+cohortTableNew           <- "cohortTableNew"
+targetTable              <- "targetTable"
+
+databaseId          <- "MarketScan_combined_2026"           # short identifier, no spaces
+
+
 config <- UEHCoreAnalytics::createCoreConfig(
   connectionDetails        = connectionDetails,
-  cdmDatabaseSchema        = "cdm_schema",              # read-only CDM
-  vocabularyDatabaseSchema = "cdm_schema",              # usually same as CDM
-  cohortDatabaseSchema     = "results_schema",          # read/write/delete
-  cohortTable              = "cohort_study",
+  cdmDatabaseSchema        = cdmDatabaseSchema,              # read-only CDM
+  vocabularyDatabaseSchema = vocabularyDatabaseSchema,              # usually same as CDM
+  cohortDatabaseSchema     = cohortDatabaseSchema,          # read/write/delete
+  cohortTable              = cohortTable,
   databaseId               = "MarketScan",              # no spaces
   outputFolder             = "/home/a_kiselev/output/RQ6SAT4Pioneer",
   minCellCount             = 5
 )
 
-# Database/study-specific parameters that are NOT in CSVs go here, e.g. the
-# competing-risk (death) cohort id for Aalen-Johansen:
-deathCohortId <- 1802
 
 # Selector: which cohort set to run.
 #   TRUE  -> "_withoutPCa" files (CohortsToCreate_withoutPCa.csv,
 #            DerivedCohorts_withoutPCa.csv)
 #   FALSE -> untagged files (CohortsToCreate.csv, DerivedCohorts.csv)
-runWithoutPCa <- TRUE
+runWithoutPCa <- FALSE
 
 execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa)

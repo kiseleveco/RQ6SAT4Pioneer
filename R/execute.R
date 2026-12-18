@@ -40,12 +40,12 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
                                                 excludeCohortIds = NULL,
                                                 settingsFile = "CharacterizationSettings.csv")
 
-  UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
-                                      stratifyBy = c("sex", "ageGroup", "charlson", "comorbidity"))
+  #UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
+  #                                    stratifyBy = c("sex", "ageGroup", "charlson", "comorbidity"))
 
-  UEHCoreAnalytics::runTimeToEvent(config, studyPackage = "RQ6SAT4Pioneer",
-                                   runAalenJohansen = TRUE,
-                                   competingRiskCohortId = deathCohortId)
+  #UEHCoreAnalytics::runTimeToEvent(config, studyPackage = "RQ6SAT4Pioneer",
+  #                                 runAalenJohansen = TRUE,
+  #                                 competingRiskCohortId = deathCohortId)
 
-  UEHCoreAnalytics::runTimeDistributionAnalysis(config, studyPackage = "RQ6SAT4Pioneer")
+  #UEHCoreAnalytics::runTimeDistributionAnalysis(config, studyPackage = "RQ6SAT4Pioneer")
 }

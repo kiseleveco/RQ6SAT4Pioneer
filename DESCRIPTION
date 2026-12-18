@@ -16,7 +16,7 @@ Imports:
     CohortMethod,
     SqlRender
 Remotes:
-    # TODO: pin the UEHCoreAnalytics remote, e.g. github::org/UEHCoreAnalytics
+    kiseleveco/UEHCoreAnalytics@HEAD
 Suggests:
     testthat
 RoxygenNote: 7.2.3

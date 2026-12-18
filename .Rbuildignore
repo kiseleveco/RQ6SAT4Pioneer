@@ -1,2 +1,6 @@
+^renv$
+^renv\.lock$
 ^extras$
 ^credentials\.r$
+^.*\.Rproj$
+^\.Rproj\.user$
