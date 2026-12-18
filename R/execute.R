@@ -22,11 +22,29 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
 
   # Subcohorts by index year and age at index, declared in the derived-cohort
   # CSV (no study SQL):
-  UEHCoreAnalytics::createDerivedCohorts(config, studyPackage = "RQ6SAT4Pioneer",
-                                         derivedCohortTable = "cohort_derived",
-                                         derivedCohortsFile = derivedFile,
-                                         cohortsToCreateFile = cohortsFile,
-                                         appendToBase = TRUE)
+  derivedCounts <- UEHCoreAnalytics::createDerivedCohorts(config, studyPackage = "RQ6SAT4Pioneer",
+                                                           derivedCohortTable = "cohort_derived",
+                                                           derivedCohortsFile = derivedFile,
+                                                           cohortsToCreateFile = cohortsFile,
+                                                           appendToBase = TRUE)
+
+  # Annotate the counts with each derived cohort's index-year / age bin,
+  # parsed from the DerivedCohorts definition (where = YEAR(lo,hi) / AGE(lo,hi)):
+  spec <- readr::read_csv(system.file("settings", derivedFile, package = "RQ6SAT4Pioneer"),
+                          show_col_types = FALSE)
+  bin  <- regmatches(spec$where, regexpr("(YEAR|AGE)\\([0-9]+,[0-9]+\\)", spec$where))
+  inner <- sub("\\)$", "", sub(".*\\(", "", bin))   # "1971,1980"
+  spec$binType <- sub("\\(.*", "", bin)
+  spec$binLo   <- as.integer(sub(",.*", "", inner))
+  spec$binHi   <- as.integer(sub(".*,", "", inner))
+  spec$indexYear <- ifelse(spec$binType == "YEAR", paste0(spec$binLo, "-", spec$binHi), NA_character_)
+  spec$ageGroup  <- ifelse(spec$binType == "AGE",  paste0(spec$binLo, "-", spec$binHi), NA_character_)
+  derivedCounts <- dplyr::left_join(
+    derivedCounts,
+    spec[, c("cohortId", "cohortName", "anchorCohortId", "indexYear", "ageGroup")],
+    by = c("cohortDefinitionId" = "cohortId"))
+  ParallelLogger::logInfo("Derived cohort counts (annotated with index year / age bin):")
+  ParallelLogger::logInfo(paste(capture.output(print(derivedCounts)), collapse = "\n"))
 
   # Characterization of BASE cohorts only (derived subcohorts excluded by
   # passing explicit base cohortIds and no derivedCohortsFile). Measurement
