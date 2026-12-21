@@ -42,7 +42,7 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
   derivedCounts <- dplyr::left_join(
     derivedCounts,
     spec[, c("cohortId", "cohortName", "anchorCohortId", "indexYear", "ageGroup")],
-    by = c("cohortDefinitionId" = "cohortId"))
+    by = c("cohort_definition_id" = "cohortId"))
   ParallelLogger::logInfo("Derived cohort counts (annotated with index year / age bin):")
   ParallelLogger::logInfo(paste(capture.output(print(derivedCounts)), collapse = "\n"))
 
