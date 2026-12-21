@@ -58,6 +58,25 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
                                                 excludeCohortIds = NULL,
                                                 settingsFile = "CharacterizationSettings.csv")
 
+  # Characterization of DERIVED subcohorts only (base cohorts excluded),
+  # restricted to demographics age + index-day (day 0) events via
+  # CharacterizationSettings_derived.csv:
+  UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
+                                                cohortIds = NULL,
+                                                excludeCohortIds = baseCohortIds,
+                                                settingsFile = "CharacterizationSettings_derived.csv",
+                                                derivedCohortsFile = derivedFile,
+                                                derivedCohortTable = "cohort_derived",
+                                                runTemporalCohortCharacterization = FALSE,
+                                                runBreakdownIndexEvents           = TRUE,
+                                                runInclusionStatistics            = FALSE,
+                                                runIncludedSourceConcepts         = FALSE,
+                                                runVisitContext                   = FALSE,
+                                                runCohortRelationship             = TRUE,
+                                                runIncidenceRate                  = FALSE,
+                                                runOrphanConcepts                 = FALSE,
+                                                runTimeSeries                     = FALSE)
+
   #UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
   #                                    stratifyBy = c("sex", "ageGroup", "charlson", "comorbidity"))
 
