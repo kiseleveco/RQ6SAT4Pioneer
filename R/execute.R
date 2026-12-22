@@ -11,14 +11,14 @@
 #'   "_withoutPCa" settings files, FALSE runs the untagged ones
 #' @param ... Reserved
 #' @export
-execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
+execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental = TRUE, ...) {
   suffix <- if (isTRUE(withoutPCa)) "_withoutPCa" else ""
   cohortsFile <- paste0("CohortsToCreate", suffix, ".csv")
   derivedFile <- paste0("DerivedCohorts", suffix, ".csv")
 
   UEHCoreAnalytics::generateStudyCohorts(config, studyPackage = "RQ6SAT4Pioneer",
                                          settingsFileName = cohortsFile,
-                                         incremental = TRUE, includeCohortStats = TRUE)
+                                         incremental = incremental, includeCohortStats = TRUE)
 
   # Subcohorts by index year and age at index, declared in the derived-cohort
   # CSV (no study SQL):
@@ -42,7 +42,7 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, ...) {
   derivedCounts <- dplyr::left_join(
     derivedCounts,
     spec[, c("cohortId", "cohortName", "anchorCohortId", "indexYear", "ageGroup")],
-    by = c("cohort_definition_id" = "cohortId"))
+    by = c("cohortId" = "cohortId"))
   ParallelLogger::logInfo("Derived cohort counts (annotated with index year / age bin):")
   ParallelLogger::logInfo(paste(capture.output(print(derivedCounts)), collapse = "\n"))
 

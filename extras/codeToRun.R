@@ -36,4 +36,4 @@ config <- UEHCoreAnalytics::createCoreConfig(
 #   FALSE -> untagged files (CohortsToCreate.csv, DerivedCohorts.csv)
 runWithoutPCa <- FALSE
 
-execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa)
+execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa, incremental = FALSE)
