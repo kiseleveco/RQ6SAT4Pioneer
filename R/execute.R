@@ -9,6 +9,9 @@
 #'   Aalen-Johansen, passed from extras/codeToRun.R
 #' @param withoutPCa Selector passed from extras/codeToRun.R: TRUE runs the
 #'   "_withoutPCa" settings files, FALSE runs the untagged ones
+#' @param incremental If TRUE (default), reuse existing cohort/derived-cohort
+#'   rows (incremental cohort generation, no delete of existing derived rows);
+#'   if FALSE, full rebuild
 #' @param ... Reserved
 #' @export
 execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental = TRUE, ...) {
@@ -26,7 +29,8 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                            derivedCohortTable = "cohort_derived",
                                                            derivedCohortsFile = derivedFile,
                                                            cohortsToCreateFile = cohortsFile,
-                                                           appendToBase = TRUE)
+                                                           appendToBase = TRUE,
+                                                           deleteExisting = !incremental)
 
   # Annotate the counts with each derived cohort's index-year / age bin,
   # parsed from the DerivedCohorts definition (where = YEAR(lo,hi) / AGE(lo,hi)):
@@ -49,17 +53,37 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
   write.csv(derivedCounts, derivedOutPath)
   ParallelLogger::logInfo(paste0("Derived cohort counts written to:", derivedOutPath))
 
-  # Characterization of BASE cohorts only (derived subcohorts excluded by
-  # passing explicit base cohortIds and no derivedCohortsFile). Measurement
-  # values enabled via inst/settings/CharacterizationSettings.csv.
+  # IR/TTE plan file (also defines the outcome cohorts used below):
+  irFile <- paste0("IRsettings", suffix, ".csv")
+
+  # First characterization: BASE treatment cohorts + age-75+ derived subcohorts.
+  # TTE/IR outcome cohorts are NOT characterized - they are added only as
+  # overlap covariates (analysis id 973) via overlapCohortIds. A base-only
+  # CohortsToCreate file is used so the outcome ids do not collide with the
+  # characterized pools.
   baseCohortIds <- readr::read_csv(
     system.file("settings", cohortsFile, package = "RQ6SAT4Pioneer"),
     show_col_types = FALSE)$cohortId
+  outcomeCohortIds <- unique(readr::read_csv(
+    system.file("settings", irFile, package = "RQ6SAT4Pioneer"),
+    show_col_types = FALSE)$outcome_id)
+  baseOnlyFile <- paste0("CohortsToCreate_base", suffix, ".csv")
+  treatmentBaseIds <- readr::read_csv(
+    system.file("settings", baseOnlyFile, package = "RQ6SAT4Pioneer"),
+    show_col_types = FALSE)$cohortId
+  age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75]
 
   UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
-                                                cohortIds = baseCohortIds,
+                                                cohortIds = c(treatmentBaseIds, age75Ids),
                                                 excludeCohortIds = NULL,
-                                                settingsFile = "CharacterizationSettings.csv")
+                                                settingsFile = "CharacterizationSettings.csv",
+                                                cohortsToCreateFile = baseOnlyFile,
+                                                derivedCohortsFile = derivedFile,
+                                                derivedCohortTable = "cohort_derived",
+                                                overlapCohortPackage = "RQ6SAT4Pioneer",
+                                                overlapCohortIds = outcomeCohortIds,
+                                                generateOverlapCohorts = FALSE,
+                                                runCohortRelationship = TRUE)
 
   # Characterization of DERIVED subcohorts only (base cohorts excluded),
   # restricted to demographics age + index-day (day 0) events via
@@ -68,6 +92,7 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 cohortIds = NULL,
                                                 excludeCohortIds = baseCohortIds,
                                                 settingsFile = "CharacterizationSettings_derived.csv",
+                                                cohortsToCreateFile = cohortsFile,
                                                 derivedCohortsFile = derivedFile,
                                                 derivedCohortTable = "cohort_derived",
                                                 runTemporalCohortCharacterization = FALSE,
@@ -78,14 +103,20 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 runCohortRelationship             = TRUE,
                                                 runIncidenceRate                  = FALSE,
                                                 runOrphanConcepts                 = FALSE,
-                                                runTimeSeries                     = FALSE)
+                                                runTimeSeries                     = FALSE,
+                                                exportSubFolder                   = "baselineCharacteristics_derived")
 
-  #UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
-  #                                    stratifyBy = c("sex", "ageGroup", "charlson", "comorbidity"))
+  # Incidence rates and time-to-event: targets = base cohorts + age-75+
+  # derived subcohorts; outcomes (episodic/chronic) from the IRsettings plan
+  # (irFile defined above, next to the outcome cohort ids).
+  UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
+                                      settingsFile = irFile,
+                                      stratifyBy = c("ageGroup", "charlson"))
 
-  #UEHCoreAnalytics::runTimeToEvent(config, studyPackage = "RQ6SAT4Pioneer",
-  #                                 runAalenJohansen = TRUE,
-  #                                 competingRiskCohortId = deathCohortId)
+  UEHCoreAnalytics::runTimeToEvent(config, studyPackage = "RQ6SAT4Pioneer",
+                                   settingsFile = irFile,
+                                   runAalenJohansen = FALSE,
+                                   stratifyBy = c("ageGroup", "charlson"))
 
   #UEHCoreAnalytics::runTimeDistributionAnalysis(config, studyPackage = "RQ6SAT4Pioneer")
 }

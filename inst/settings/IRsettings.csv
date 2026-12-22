@@ -1,0 +1,337 @@
+target_id,target_name,outcome_id,outcome_name,episodic,chronic
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,869,Acute cardiac event,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,853,Alopecia,0,1
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,870,Bone marrow suppression,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,872,Cerebral event,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,877,Chronic heart failure including peripheral oedema,0,1
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,881,Cognitive disturbance,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,883,Diabetes,0,1
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,868,Electrolyte imbalance,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,871,Falls,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,874,Fatigue,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,888,GI toxicity,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,873,Hospitalization,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,777,Hypertension,0,1
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,887,Sepsis,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,889,Kidney failure,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,813,Neuropathy,0,1
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,855,Rash & pruritus,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,890,Seizures,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,833,Skeletally related events,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,891,Thromboembolism,1,0
+1935,[Studyathon 4.0][cohort 2.4.3 v4] RT + ADT + ARPI,896,Abnormal hepatic function,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,869,Acute cardiac event,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,853,Alopecia,0,1
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,870,Bone marrow suppression,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,872,Cerebral event,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,877,Chronic heart failure including peripheral oedema,0,1
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,881,Cognitive disturbance,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,883,Diabetes,0,1
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,868,Electrolyte imbalance,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,871,Falls,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,874,Fatigue,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,888,GI toxicity,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,873,Hospitalization,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,777,Hypertension,0,1
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,887,Sepsis,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,889,Kidney failure,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,813,Neuropathy,0,1
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,855,Rash & pruritus,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,890,Seizures,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,833,Skeletally related events,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,891,Thromboembolism,1,0
+1934,[Studyathon 4.0][cohort 2.4.2 v4] RT + ADT,896,Abnormal hepatic function,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,869,Acute cardiac event,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,853,Alopecia,0,1
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,870,Bone marrow suppression,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,872,Cerebral event,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,877,Chronic heart failure including peripheral oedema,0,1
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,881,Cognitive disturbance,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,883,Diabetes,0,1
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,868,Electrolyte imbalance,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,871,Falls,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,874,Fatigue,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,888,GI toxicity,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,873,Hospitalization,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,777,Hypertension,0,1
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,887,Sepsis,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,889,Kidney failure,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,813,Neuropathy,0,1
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,855,Rash & pruritus,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,890,Seizures,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,833,Skeletally related events,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,891,Thromboembolism,1,0
+1933,[Studyathon 4.0][cohort 2.4.1 v4] RT only,896,Abnormal hepatic function,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,869,Acute cardiac event,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,853,Alopecia,0,1
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,870,Bone marrow suppression,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,872,Cerebral event,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,877,Chronic heart failure including peripheral oedema,0,1
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,881,Cognitive disturbance,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,883,Diabetes,0,1
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,868,Electrolyte imbalance,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,871,Falls,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,874,Fatigue,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,888,GI toxicity,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,873,Hospitalization,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,777,Hypertension,0,1
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,887,Sepsis,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,889,Kidney failure,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,813,Neuropathy,0,1
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,855,Rash & pruritus,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,890,Seizures,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,833,Skeletally related events,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,891,Thromboembolism,1,0
+1932,[Studyathon 4.0][cohort 2.4 v4] RT,896,Abnormal hepatic function,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,869,Acute cardiac event,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,853,Alopecia,0,1
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,870,Bone marrow suppression,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,872,Cerebral event,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,877,Chronic heart failure including peripheral oedema,0,1
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,881,Cognitive disturbance,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,883,Diabetes,0,1
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,868,Electrolyte imbalance,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,871,Falls,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,874,Fatigue,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,888,GI toxicity,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,873,Hospitalization,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,777,Hypertension,0,1
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,887,Sepsis,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,889,Kidney failure,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,813,Neuropathy,0,1
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,855,Rash & pruritus,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,890,Seizures,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,833,Skeletally related events,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,891,Thromboembolism,1,0
+1931,[Studyathon 4.0][cohort 2.3 v4] ADT only,896,Abnormal hepatic function,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,869,Acute cardiac event,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,853,Alopecia,0,1
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,870,Bone marrow suppression,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,872,Cerebral event,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,877,Chronic heart failure including peripheral oedema,0,1
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,881,Cognitive disturbance,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,883,Diabetes,0,1
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,868,Electrolyte imbalance,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,871,Falls,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,874,Fatigue,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,888,GI toxicity,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,873,Hospitalization,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,777,Hypertension,0,1
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,887,Sepsis,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,889,Kidney failure,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,813,Neuropathy,0,1
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,855,Rash & pruritus,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,890,Seizures,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,833,Skeletally related events,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,891,Thromboembolism,1,0
+1930,[Studyathon 4.0][cohort 2.2 v4] Focal therapy,896,Abnormal hepatic function,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,869,Acute cardiac event,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,853,Alopecia,0,1
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,870,Bone marrow suppression,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,872,Cerebral event,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,877,Chronic heart failure including peripheral oedema,0,1
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,881,Cognitive disturbance,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,883,Diabetes,0,1
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,868,Electrolyte imbalance,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,871,Falls,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,874,Fatigue,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,888,GI toxicity,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,873,Hospitalization,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,777,Hypertension,0,1
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,887,Sepsis,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,889,Kidney failure,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,813,Neuropathy,0,1
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,855,Rash & pruritus,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,890,Seizures,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,833,Skeletally related events,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,891,Thromboembolism,1,0
+1929,[Studyathon 4.0][cohort 2.1 v4] Surgery RP,896,Abnormal hepatic function,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),869,Acute cardiac event,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),853,Alopecia,0,1
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),870,Bone marrow suppression,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),872,Cerebral event,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),877,Chronic heart failure including peripheral oedema,0,1
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),881,Cognitive disturbance,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),883,Diabetes,0,1
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),868,Electrolyte imbalance,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),871,Falls,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),874,Fatigue,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),888,GI toxicity,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),873,Hospitalization,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),777,Hypertension,0,1
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),887,Sepsis,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),889,Kidney failure,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),813,Neuropathy,0,1
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),855,Rash & pruritus,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),890,Seizures,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),833,Skeletally related events,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),891,Thromboembolism,1,0
+1926,[Studyathon 4.0][Cohort 1.1 v4]  Localized or locally advanced prostate cancer (PCa),896,Abnormal hepatic function,1,0
+20034,RT + ADT + ARPI - age 75+,869,Acute cardiac event,1,0
+20034,RT + ADT + ARPI - age 75+,853,Alopecia,0,1
+20034,RT + ADT + ARPI - age 75+,870,Bone marrow suppression,1,0
+20034,RT + ADT + ARPI - age 75+,872,Cerebral event,1,0
+20034,RT + ADT + ARPI - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20034,RT + ADT + ARPI - age 75+,881,Cognitive disturbance,1,0
+20034,RT + ADT + ARPI - age 75+,883,Diabetes,0,1
+20034,RT + ADT + ARPI - age 75+,868,Electrolyte imbalance,1,0
+20034,RT + ADT + ARPI - age 75+,871,Falls,1,0
+20034,RT + ADT + ARPI - age 75+,874,Fatigue,1,0
+20034,RT + ADT + ARPI - age 75+,888,GI toxicity,1,0
+20034,RT + ADT + ARPI - age 75+,873,Hospitalization,1,0
+20034,RT + ADT + ARPI - age 75+,777,Hypertension,0,1
+20034,RT + ADT + ARPI - age 75+,887,Sepsis,1,0
+20034,RT + ADT + ARPI - age 75+,889,Kidney failure,1,0
+20034,RT + ADT + ARPI - age 75+,813,Neuropathy,0,1
+20034,RT + ADT + ARPI - age 75+,855,Rash & pruritus,1,0
+20034,RT + ADT + ARPI - age 75+,890,Seizures,1,0
+20034,RT + ADT + ARPI - age 75+,833,Skeletally related events,1,0
+20034,RT + ADT + ARPI - age 75+,891,Thromboembolism,1,0
+20034,RT + ADT + ARPI - age 75+,896,Abnormal hepatic function,1,0
+20068,RT + ADT - age 75+,869,Acute cardiac event,1,0
+20068,RT + ADT - age 75+,853,Alopecia,0,1
+20068,RT + ADT - age 75+,870,Bone marrow suppression,1,0
+20068,RT + ADT - age 75+,872,Cerebral event,1,0
+20068,RT + ADT - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20068,RT + ADT - age 75+,881,Cognitive disturbance,1,0
+20068,RT + ADT - age 75+,883,Diabetes,0,1
+20068,RT + ADT - age 75+,868,Electrolyte imbalance,1,0
+20068,RT + ADT - age 75+,871,Falls,1,0
+20068,RT + ADT - age 75+,874,Fatigue,1,0
+20068,RT + ADT - age 75+,888,GI toxicity,1,0
+20068,RT + ADT - age 75+,873,Hospitalization,1,0
+20068,RT + ADT - age 75+,777,Hypertension,0,1
+20068,RT + ADT - age 75+,887,Sepsis,1,0
+20068,RT + ADT - age 75+,889,Kidney failure,1,0
+20068,RT + ADT - age 75+,813,Neuropathy,0,1
+20068,RT + ADT - age 75+,855,Rash & pruritus,1,0
+20068,RT + ADT - age 75+,890,Seizures,1,0
+20068,RT + ADT - age 75+,833,Skeletally related events,1,0
+20068,RT + ADT - age 75+,891,Thromboembolism,1,0
+20068,RT + ADT - age 75+,896,Abnormal hepatic function,1,0
+20102,RT only - age 75+,869,Acute cardiac event,1,0
+20102,RT only - age 75+,853,Alopecia,0,1
+20102,RT only - age 75+,870,Bone marrow suppression,1,0
+20102,RT only - age 75+,872,Cerebral event,1,0
+20102,RT only - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20102,RT only - age 75+,881,Cognitive disturbance,1,0
+20102,RT only - age 75+,883,Diabetes,0,1
+20102,RT only - age 75+,868,Electrolyte imbalance,1,0
+20102,RT only - age 75+,871,Falls,1,0
+20102,RT only - age 75+,874,Fatigue,1,0
+20102,RT only - age 75+,888,GI toxicity,1,0
+20102,RT only - age 75+,873,Hospitalization,1,0
+20102,RT only - age 75+,777,Hypertension,0,1
+20102,RT only - age 75+,887,Sepsis,1,0
+20102,RT only - age 75+,889,Kidney failure,1,0
+20102,RT only - age 75+,813,Neuropathy,0,1
+20102,RT only - age 75+,855,Rash & pruritus,1,0
+20102,RT only - age 75+,890,Seizures,1,0
+20102,RT only - age 75+,833,Skeletally related events,1,0
+20102,RT only - age 75+,891,Thromboembolism,1,0
+20102,RT only - age 75+,896,Abnormal hepatic function,1,0
+20136,RT - age 75+,869,Acute cardiac event,1,0
+20136,RT - age 75+,853,Alopecia,0,1
+20136,RT - age 75+,870,Bone marrow suppression,1,0
+20136,RT - age 75+,872,Cerebral event,1,0
+20136,RT - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20136,RT - age 75+,881,Cognitive disturbance,1,0
+20136,RT - age 75+,883,Diabetes,0,1
+20136,RT - age 75+,868,Electrolyte imbalance,1,0
+20136,RT - age 75+,871,Falls,1,0
+20136,RT - age 75+,874,Fatigue,1,0
+20136,RT - age 75+,888,GI toxicity,1,0
+20136,RT - age 75+,873,Hospitalization,1,0
+20136,RT - age 75+,777,Hypertension,0,1
+20136,RT - age 75+,887,Sepsis,1,0
+20136,RT - age 75+,889,Kidney failure,1,0
+20136,RT - age 75+,813,Neuropathy,0,1
+20136,RT - age 75+,855,Rash & pruritus,1,0
+20136,RT - age 75+,890,Seizures,1,0
+20136,RT - age 75+,833,Skeletally related events,1,0
+20136,RT - age 75+,891,Thromboembolism,1,0
+20136,RT - age 75+,896,Abnormal hepatic function,1,0
+20170,ADT only - age 75+,869,Acute cardiac event,1,0
+20170,ADT only - age 75+,853,Alopecia,0,1
+20170,ADT only - age 75+,870,Bone marrow suppression,1,0
+20170,ADT only - age 75+,872,Cerebral event,1,0
+20170,ADT only - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20170,ADT only - age 75+,881,Cognitive disturbance,1,0
+20170,ADT only - age 75+,883,Diabetes,0,1
+20170,ADT only - age 75+,868,Electrolyte imbalance,1,0
+20170,ADT only - age 75+,871,Falls,1,0
+20170,ADT only - age 75+,874,Fatigue,1,0
+20170,ADT only - age 75+,888,GI toxicity,1,0
+20170,ADT only - age 75+,873,Hospitalization,1,0
+20170,ADT only - age 75+,777,Hypertension,0,1
+20170,ADT only - age 75+,887,Sepsis,1,0
+20170,ADT only - age 75+,889,Kidney failure,1,0
+20170,ADT only - age 75+,813,Neuropathy,0,1
+20170,ADT only - age 75+,855,Rash & pruritus,1,0
+20170,ADT only - age 75+,890,Seizures,1,0
+20170,ADT only - age 75+,833,Skeletally related events,1,0
+20170,ADT only - age 75+,891,Thromboembolism,1,0
+20170,ADT only - age 75+,896,Abnormal hepatic function,1,0
+20204,Focal therapy - age 75+,869,Acute cardiac event,1,0
+20204,Focal therapy - age 75+,853,Alopecia,0,1
+20204,Focal therapy - age 75+,870,Bone marrow suppression,1,0
+20204,Focal therapy - age 75+,872,Cerebral event,1,0
+20204,Focal therapy - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20204,Focal therapy - age 75+,881,Cognitive disturbance,1,0
+20204,Focal therapy - age 75+,883,Diabetes,0,1
+20204,Focal therapy - age 75+,868,Electrolyte imbalance,1,0
+20204,Focal therapy - age 75+,871,Falls,1,0
+20204,Focal therapy - age 75+,874,Fatigue,1,0
+20204,Focal therapy - age 75+,888,GI toxicity,1,0
+20204,Focal therapy - age 75+,873,Hospitalization,1,0
+20204,Focal therapy - age 75+,777,Hypertension,0,1
+20204,Focal therapy - age 75+,887,Sepsis,1,0
+20204,Focal therapy - age 75+,889,Kidney failure,1,0
+20204,Focal therapy - age 75+,813,Neuropathy,0,1
+20204,Focal therapy - age 75+,855,Rash & pruritus,1,0
+20204,Focal therapy - age 75+,890,Seizures,1,0
+20204,Focal therapy - age 75+,833,Skeletally related events,1,0
+20204,Focal therapy - age 75+,891,Thromboembolism,1,0
+20204,Focal therapy - age 75+,896,Abnormal hepatic function,1,0
+20238,Surgery RP - age 75+,869,Acute cardiac event,1,0
+20238,Surgery RP - age 75+,853,Alopecia,0,1
+20238,Surgery RP - age 75+,870,Bone marrow suppression,1,0
+20238,Surgery RP - age 75+,872,Cerebral event,1,0
+20238,Surgery RP - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20238,Surgery RP - age 75+,881,Cognitive disturbance,1,0
+20238,Surgery RP - age 75+,883,Diabetes,0,1
+20238,Surgery RP - age 75+,868,Electrolyte imbalance,1,0
+20238,Surgery RP - age 75+,871,Falls,1,0
+20238,Surgery RP - age 75+,874,Fatigue,1,0
+20238,Surgery RP - age 75+,888,GI toxicity,1,0
+20238,Surgery RP - age 75+,873,Hospitalization,1,0
+20238,Surgery RP - age 75+,777,Hypertension,0,1
+20238,Surgery RP - age 75+,887,Sepsis,1,0
+20238,Surgery RP - age 75+,889,Kidney failure,1,0
+20238,Surgery RP - age 75+,813,Neuropathy,0,1
+20238,Surgery RP - age 75+,855,Rash & pruritus,1,0
+20238,Surgery RP - age 75+,890,Seizures,1,0
+20238,Surgery RP - age 75+,833,Skeletally related events,1,0
+20238,Surgery RP - age 75+,891,Thromboembolism,1,0
+20238,Surgery RP - age 75+,896,Abnormal hepatic function,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,869,Acute cardiac event,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,853,Alopecia,0,1
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,870,Bone marrow suppression,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,872,Cerebral event,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,877,Chronic heart failure including peripheral oedema,0,1
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,881,Cognitive disturbance,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,883,Diabetes,0,1
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,868,Electrolyte imbalance,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,871,Falls,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,874,Fatigue,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,888,GI toxicity,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,873,Hospitalization,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,777,Hypertension,0,1
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,887,Sepsis,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,889,Kidney failure,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,813,Neuropathy,0,1
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,855,Rash & pruritus,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,890,Seizures,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,833,Skeletally related events,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,891,Thromboembolism,1,0
+20272,Localized or locally advanced prostate cancer (PCa) - age 75+,896,Abnormal hepatic function,1,0
