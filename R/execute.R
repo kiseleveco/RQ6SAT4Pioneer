@@ -43,8 +43,11 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
     derivedCounts,
     spec[, c("cohortId", "cohortName", "anchorCohortId", "indexYear", "ageGroup")],
     by = c("cohortId" = "cohortId"))
-  ParallelLogger::logInfo("Derived cohort counts (annotated with index year / age bin):")
-  ParallelLogger::logInfo(paste(capture.output(print(derivedCounts)), collapse = "\n"))
+
+  derivedOutPath <- paste0(config$outputFolder, "/DerivedCohortsCounts.csv")
+
+  write.csv(derivedCounts, derivedOutPath)
+  ParallelLogger::logInfo(paste0("Derived cohort counts written to:", derivedOutPath))
 
   # Characterization of BASE cohorts only (derived subcohorts excluded by
   # passing explicit base cohortIds and no derivedCohortsFile). Measurement
