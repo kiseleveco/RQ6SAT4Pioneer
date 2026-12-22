@@ -2,29 +2,10 @@ DBMS:
 redshift
 
 Error:
-com.amazon.redshift.util.RedshiftException: ERROR: schema "marketscan_ccaemdcr_prod_aug2025" does not exist
+java.lang.NullPointerException: fields must be non-null
 
 SQL:
-
-SELECT
-  p.procedure_concept_id, p.procedure_source_value, p.procedure_source_concept_id,
-  c.concept_name,
-  c.vocabulary_id,
-  SUM(CASE WHEN EXTRACT(YEAR FROM p.procedure_date) BETWEEN 2011 AND 2015
-           THEN 1 ELSE 0 END) AS count_2011_2015,
-  SUM(CASE WHEN EXTRACT(YEAR FROM p.procedure_date) BETWEEN 2016 AND 2024
-           THEN 1 ELSE 0 END) AS count_2016_2024,
-  SUM(CASE WHEN EXTRACT(YEAR FROM p.procedure_date) BETWEEN 2011 AND 2015
-           THEN 1 ELSE 0 END)
-  - SUM(CASE WHEN EXTRACT(YEAR FROM p.procedure_date) BETWEEN 2016 AND 2024
-             THEN 1 ELSE 0 END) AS diff_2011_2015_minus_2016_2024
-FROM marketscan_ccaemdcr_prod_aug2025.procedure_occurrence p
-LEFT JOIN marketscan_ccaemdcr_prod_aug2025.concept c
-  ON c.concept_id = p.procedure_concept_id
-WHERE EXTRACT(YEAR FROM p.procedure_date) BETWEEN 2011 AND 2024
-GROUP BY p.procedure_concept_id, c.concept_name, c.vocabulary_id, p.procedure_source_value, p.procedure_source_concept_id
-ORDER BY diff_2011_2015_minus_2016_2024 DESC, count_2011_2015 DESC
-
+select * from marketscan_ccaemdcr_prod_merged.cdm_source;
 
 R version:
 R version 4.3.3 (2024-02-29)
