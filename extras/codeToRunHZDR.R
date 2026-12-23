@@ -49,6 +49,16 @@ runWithoutPCa <- c(
 # Competing-risk (death) cohort id for Aalen-Johansen:
 deathCohortId <- 1802
 
+# Step selectors: TRUE = run the step, FALSE = skip it
+runCohorts          <- TRUE   # generate base cohorts
+runDerivedCohorts   <- TRUE   # build index-year / age subcohorts
+runCharacterization <- TRUE   # both characterization calls
+runIncidenceRates   <- TRUE   # IR per 1000 PY
+runTimeToEvent      <- TRUE   # KM time-to-event
+
+# Age-group windows for IR/TTE stratification: [18-55), [55-75), [75-120), 120+
+ageBreaks <- c(18, 55, 75, 120)
+
 # ------------------------------------------------------------------------------
 # 3. Execute the study (loop over all HZDR databases)
 # ------------------------------------------------------------------------------
@@ -83,5 +93,9 @@ for (db in c("active_biotech", "martini", "cdm_freiburg", "cdm_munchen",
     minCellCount             = 5
   )
 
-  execute(config, deathCohortId = deathCohortId, withoutPCa = useWithoutPCa)
+  execute(config, deathCohortId = deathCohortId, withoutPCa = useWithoutPCa,
+          runCohorts = runCohorts, runDerivedCohorts = runDerivedCohorts,
+          runCharacterization = runCharacterization,
+          runIncidenceRates = runIncidenceRates, runTimeToEvent = runTimeToEvent,
+          ageBreaks = ageBreaks)
 }

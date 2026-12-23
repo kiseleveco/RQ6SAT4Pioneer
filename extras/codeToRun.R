@@ -36,4 +36,18 @@ config <- UEHCoreAnalytics::createCoreConfig(
 #   FALSE -> untagged files (CohortsToCreate.csv, DerivedCohorts.csv)
 runWithoutPCa <- FALSE
 
-execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa, incremental = FALSE)
+# Step selectors: TRUE = run the step, FALSE = skip it
+runCohorts          <- TRUE   # generate base cohorts
+runDerivedCohorts   <- TRUE   # build index-year / age subcohorts
+runCharacterization <- TRUE   # both characterization calls
+runIncidenceRates   <- TRUE   # IR per 1000 PY
+runTimeToEvent      <- TRUE   # KM time-to-event
+
+# Age-group windows for IR/TTE stratification: [18-55), [55-75), [75-120), 120+
+ageBreaks <- c(18, 55, 75, 120)
+
+execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa, incremental = FALSE,
+        runCohorts = runCohorts, runDerivedCohorts = runDerivedCohorts,
+        runCharacterization = runCharacterization,
+        runIncidenceRates = runIncidenceRates, runTimeToEvent = runTimeToEvent,
+        ageBreaks = ageBreaks)
