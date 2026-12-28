@@ -52,9 +52,12 @@ deathCohortId <- 1802
 # Step selectors: TRUE = run the step, FALSE = skip it
 runCohorts          <- TRUE   # generate base cohorts
 runDerivedCohorts   <- TRUE   # build index-year / age subcohorts
-runCharacterization <- TRUE   # both characterization calls
-runIncidenceRates   <- TRUE   # IR per 1000 PY
-runTimeToEvent      <- TRUE   # KM time-to-event
+runCharacterizationBase    <- TRUE   # characterization of base cohorts + age-75+
+runCharacterizationDerived <- TRUE   # characterization of derived subcohorts only
+runIncidenceRates   <- TRUE   # IR: clinical outcomes
+runIncidenceRatesTreatmentInitiation <- TRUE   # IR: treatment initiation
+runTimeToEvent      <- TRUE   # KM: clinical outcomes
+runTimeToEventTreatmentInitiation    <- TRUE   # KM: treatment initiation
 
 # Age-group windows for IR/TTE stratification: [18-55), [55-75), [75-120), 120+
 ageBreaks <- c(18, 55, 75, 120)
@@ -95,7 +98,11 @@ for (db in c("active_biotech", "martini", "cdm_freiburg", "cdm_munchen",
 
   execute(config, deathCohortId = deathCohortId, withoutPCa = useWithoutPCa,
           runCohorts = runCohorts, runDerivedCohorts = runDerivedCohorts,
-          runCharacterization = runCharacterization,
-          runIncidenceRates = runIncidenceRates, runTimeToEvent = runTimeToEvent,
+          runCharacterizationBase = runCharacterizationBase,
+          runCharacterizationDerived = runCharacterizationDerived,
+          runIncidenceRates = runIncidenceRates,
+          runIncidenceRatesTreatmentInitiation = runIncidenceRatesTreatmentInitiation,
+          runTimeToEvent = runTimeToEvent,
+          runTimeToEventTreatmentInitiation = runTimeToEventTreatmentInitiation,
           ageBreaks = ageBreaks)
 }

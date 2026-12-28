@@ -12,16 +12,23 @@
 #' @param incremental If TRUE (default), reuse existing cohort/derived-cohort
 #'   rows (incremental cohort generation, no delete of existing derived rows);
 #'   if FALSE, full rebuild
-#' @param runCohorts,runDerivedCohorts,runCharacterization,runIncidenceRates,runTimeToEvent
-#'   Step selectors (default TRUE), set from extras/codeToRun*.R; FALSE skips
-#'   that step
+#' @param runCohorts,runDerivedCohorts Step selectors (default TRUE)
+#' @param runCharacterizationBase,runCharacterizationDerived Characterization
+#'   selectors for base (+age75+) vs derived-only cohorts (default TRUE)
+#' @param runIncidenceRates,runIncidenceRatesTreatmentInitiation IR selectors
+#'   for clinical outcomes vs treatment initiation (default TRUE)
+#' @param runTimeToEvent,runTimeToEventTreatmentInitiation TTE selectors for
+#'   clinical outcomes vs treatment initiation (default TRUE)
 #' @param ageBreaks Custom age-group breaks for IR/TTE stratification, set from
 #'   extras/codeToRun*.R; NULL = core default 10-year bands
 #' @param ... Reserved
 #' @export
 execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental = TRUE,
-                    runCohorts = TRUE, runDerivedCohorts = TRUE, runCharacterization = TRUE,
-                    runIncidenceRates = TRUE, runTimeToEvent = TRUE, ageBreaks = NULL, ...) {
+                    runCohorts = TRUE, runDerivedCohorts = TRUE,
+                    runCharacterizationBase = TRUE, runCharacterizationDerived = TRUE,
+                    runIncidenceRates = TRUE, runIncidenceRatesTreatmentInitiation = TRUE,
+                    runTimeToEvent = TRUE, runTimeToEventTreatmentInitiation = TRUE,
+                    ageBreaks = NULL, ...) {
   suffix <- if (isTRUE(withoutPCa)) "_withoutPCa" else ""
   cohortsFile <- paste0("CohortsToCreate", suffix, ".csv")
   derivedFile <- paste0("DerivedCohorts", suffix, ".csv")
@@ -58,6 +65,10 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
       derivedCounts,
       spec[, c("cohortId", "cohortName", "anchorCohortId", "indexYear", "ageGroup")],
       by = c("cohortId" = "cohortId"))
+    # small-cell suppression: never report counts below config$minCellCount
+    derivedCounts <- UEHCoreAnalytics::suppressSmallCells(
+      derivedCounts, countColumns = c("cohortEntries", "cohortSubjects"),
+      minCellCount = config$minCellCount)
     derivedOutPath <- paste0(config$outputFolder, "/DerivedCohortsCounts.csv")
     write.csv(derivedCounts, derivedOutPath)
     ParallelLogger::logInfo(paste0("Derived cohort counts written to:", derivedOutPath))
@@ -74,16 +85,19 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
   baseCohortIds <- readr::read_csv(
     system.file("settings", cohortsFile, package = "RQ6SAT4Pioneer"),
     show_col_types = FALSE)$cohortId
-  outcomeCohortIds <- unique(readr::read_csv(
-    system.file("settings", irFile, package = "RQ6SAT4Pioneer"),
-    show_col_types = FALSE)$outcome_id)
+  # Overlap = clinical outcome cohorts only: exclude any outcome id that is
+  # also a target (treatment-initiation rows use treatments 1929-1935 as
+  # outcomes, and those must not collide with the characterized base pool):
+  irPlan <- readr::read_csv(system.file("settings", irFile, package = "RQ6SAT4Pioneer"),
+                            show_col_types = FALSE)
+  outcomeCohortIds <- setdiff(unique(irPlan$outcome_id), unique(irPlan$target_id))
   baseOnlyFile <- paste0("CohortsToCreate_base", suffix, ".csv")
   treatmentBaseIds <- readr::read_csv(
     system.file("settings", baseOnlyFile, package = "RQ6SAT4Pioneer"),
     show_col_types = FALSE)$cohortId
   age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75]
 
-  if (runCharacterization) {
+  if (runCharacterizationBase) {
   UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
                                                 cohortIds = c(treatmentBaseIds, age75Ids),
                                                 excludeCohortIds = NULL,
@@ -95,10 +109,12 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 overlapCohortIds = outcomeCohortIds,
                                                 generateOverlapCohorts = FALSE,
                                                 runCohortRelationship = TRUE)
+  }
 
   # Characterization of DERIVED subcohorts only (base cohorts excluded),
   # restricted to demographics age + index-day (day 0) events via
   # CharacterizationSettings_derived.csv:
+  if (runCharacterizationDerived) {
   UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
                                                 cohortIds = NULL,
                                                 excludeCohortIds = baseCohortIds,
@@ -121,11 +137,23 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
   # Incidence rates and time-to-event: targets = base cohorts + age-75+
   # derived subcohorts; outcomes (episodic/chronic) from the IRsettings plan
   # (irFile defined above, next to the outcome cohort ids).
+  # Treatment-initiation plan (target = base PCa cohort, outcomes = first-line
+  # treatment cohorts, episodic), selector-aware:
+  tiFile <- paste0("IRsettings_treatmentInitiation", suffix, ".csv")
+
   if (runIncidenceRates) {
     UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
                                         settingsFile = irFile,
                                         stratifyBy = c("ageGroup", "charlson"),
                                         ageBreaks = ageBreaks)
+  }
+
+  if (runIncidenceRatesTreatmentInitiation) {
+    UEHCoreAnalytics::runIncidenceRates(config, studyPackage = "RQ6SAT4Pioneer",
+                                        settingsFile = tiFile,
+                                        stratifyBy = c("ageGroup", "charlson"),
+                                        ageBreaks = ageBreaks,
+                                        exportSubFolder = "incidenceRates_treatmentInitiation")
   }
 
   if (runTimeToEvent) {
@@ -134,6 +162,15 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                      runAalenJohansen = FALSE,
                                      stratifyBy = c("ageGroup", "charlson"),
                                      ageBreaks = ageBreaks)
+  }
+
+  if (runTimeToEventTreatmentInitiation) {
+    UEHCoreAnalytics::runTimeToEvent(config, studyPackage = "RQ6SAT4Pioneer",
+                                     settingsFile = tiFile,
+                                     runAalenJohansen = FALSE,
+                                     stratifyBy = c("ageGroup", "charlson"),
+                                     ageBreaks = ageBreaks,
+                                     exportSubFolder = "timeToEvent_treatmentInitiation")
   }
 
   #UEHCoreAnalytics::runTimeDistributionAnalysis(config, studyPackage = "RQ6SAT4Pioneer")
