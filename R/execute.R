@@ -106,7 +106,7 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 cohortsToCreateFile = cohortsFile,
                                                 derivedCohortsFile = derivedFile,
                                                 derivedCohortTable = "cohort_derived",
-                                                runTemporalCohortCharacterization = FALSE,
+                                                runTemporalCohortCharacterization = TRUE,
                                                 runBreakdownIndexEvents           = TRUE,
                                                 runInclusionStatistics            = FALSE,
                                                 runIncludedSourceConcepts         = FALSE,
