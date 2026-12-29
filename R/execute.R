@@ -95,7 +95,9 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
   treatmentBaseIds <- readr::read_csv(
     system.file("settings", baseOnlyFile, package = "RQ6SAT4Pioneer"),
     show_col_types = FALSE)$cohortId
-  age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75]
+  # pure age-75+ subcohorts only (one per base cohort) - NOT the
+  # age-75+ x index-year cross cohorts (those have indexYear set)
+  age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75 & is.na(spec$indexYear)]
 
   if (runCharacterizationBase) {
   UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
