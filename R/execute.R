@@ -96,8 +96,8 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
     system.file("settings", baseOnlyFile, package = "RQ6SAT4Pioneer"),
     show_col_types = FALSE)$cohortId
   # pure age-75+ subcohorts only (one per base cohort) - NOT the
-  # age-75+ x index-year cross cohorts (those have indexYear set)
-  age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75 & is.na(spec$indexYear)]
+  # age-75+ x index-year cross cohorts (those contain YEAR in `where`)
+  age75Ids <- spec$cohortId[spec$binType == "AGE" & spec$binLo == 75 & !grepl("YEAR", spec$where)]
 
   if (runCharacterizationBase) {
   UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
