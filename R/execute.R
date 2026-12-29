@@ -108,6 +108,7 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 overlapCohortPackage = "RQ6SAT4Pioneer",
                                                 overlapCohortIds = outcomeCohortIds,
                                                 generateOverlapCohorts = FALSE,
+                                                runBreakdownIndexEvents = TRUE,
                                                 runCohortRelationship = TRUE)
   }
 

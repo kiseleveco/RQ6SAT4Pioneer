@@ -33,6 +33,7 @@ dir.create(reportFolder, recursive = TRUE, showWarnings = FALSE)
 
 suppressMessages({ library(readr); library(dplyr); library(ggplot2); library(tidyr) })
 SKIP_PLOTS <- identical(Sys.getenv("SKIP_PLOTS"), "TRUE")
+GROUPS_ONLY <- if (nzchar(Sys.getenv("GROUPS"))) strsplit(Sys.getenv("GROUPS"), ",")[[1]] else NULL
 
 BASE_PCA    <- 1926
 TREATMENTS  <- 1929:1935
@@ -110,12 +111,13 @@ stepAt <- function(times, values, t) { idx <- findInterval(t, times); if (idx ==
 # house-style KM/MCF plot with in-plot risk table (km-multiplot rules)
 kmPlot <- function(d, yvar, ylab, title, cols, legend = FALSE) {
   grps <- unique(d$grp); grps <- grps[order(match(grps, names(cols)))]
+  interval <- if (length(grps) > 1) min(0.045, 0.24 / (length(grps) - 1)) else 0.045
   tabs <- do.call(rbind, lapply(seq_along(grps), function(i) {
     g <- grps[i]; sub <- d[d$grp == g, ]
     tmax <- max(sub$years)
     data.frame(grp = g, x = XT,
                n = sapply(XT, function(t) if (t <= tmax) stepAt(sub$years * YR, sub$n_risk, t * YR) else NA_real_),
-               y = 0.25 - 0.045 * (i - 1))
+               y = 0.25 - interval * (i - 1))
   }))
   ggplot() +
     geom_ribbon(data = d, aes(x = years, ymin = ci_lower, ymax = ci_upper, fill = grp), alpha = 0.15, color = NA) +
@@ -137,10 +139,19 @@ kmPlot <- function(d, yvar, ylab, title, cols, legend = FALSE) {
           plot.title = element_text(face = "bold", size = 12))
 }
 
-for (g in if (SKIP_PLOTS) character(0) else names(groups)) {
+for (g in if (SKIP_PLOTS) character(0) else if (!is.null(GROUPS_ONLY)) GROUPS_ONLY else names(groups)) {
   tg <- groups[[g]]
-  irG <- ir %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
-  kmG <- km %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
+  # treatment-initiation data lives in its own subfolders when present
+  # (otherwise it is appended at the end of the main IR/TTE files)
+  irSrc <- file.path(outputFolder, "incidenceRates_treatmentInitiation", "incidenceRates.csv")
+  kmSrc <- file.path(outputFolder, "timeToEvent_treatmentInitiation", "kmTable.csv")
+  if (grepl("treatment_initiation", g) && file.exists(irSrc) && file.exists(kmSrc)) {
+    irG <- read_csv(irSrc, show_col_types = FALSE) %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
+    kmG <- read_csv(kmSrc, show_col_types = FALSE) %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
+  } else {
+    irG <- ir %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
+    kmG <- km %>% filter(targetId %in% tg$targets, outcomeId %in% tg$outcomes)
+  }
   if (nrow(irG) == 0 && nrow(kmG) == 0) { cat("group", g, ": no data, skipped\n"); next }
   for (s in names(strata)) {
     sdir <- file.path(reportFolder, g, s); dir.create(sdir, recursive = TRUE, showWarnings = FALSE)
@@ -182,8 +193,21 @@ for (g in if (SKIP_PLOTS) character(0) else names(groups)) {
       ggsave(file.path(sdir, paste0("MCF_", lbl, ".png")),
              kmPlot(one, "mcf", "Cumulative incidence", paste("MCF:", ttl), cc), width = 6, height = 5, dpi = 150, bg = "white")
     }
-    # combined per outcome ONLY in overall (stratified folders never combine treatments)
+    # combined plots ONLY in overall (stratified folders never combine treatments)
     if (s == "overall") {
+      if (grepl("treatment_initiation", g)) {
+        # one combined plot with ALL treatment curves (one curve per treatment)
+        sub <- kmS %>% mutate(grp = cleanName(outcome))
+        cg <- unique(sub$grp)
+        colsT <- setNames(PALETTE[seq_along(cg)], cg)
+        ttl <- paste0("Time to treatment initiation (target ", tg$targets[1], ")")
+        ggsave(file.path(sdir, "KM_combined_allTreatments.png"),
+               kmPlot(sub, "surv", "Treatment-free survival probability", paste("KM:", ttl), colsT, legend = TRUE),
+               width = 7, height = 5, dpi = 150, bg = "white")
+        ggsave(file.path(sdir, "MCF_combined_allTreatments.png"),
+               kmPlot(sub, "mcf", "Cumulative incidence of treatment start", paste("MCF:", ttl), colsT, legend = TRUE),
+               width = 7, height = 5, dpi = 150, bg = "white")
+      } else
       for (oc in unique(kmS$outcomeId)) {
         sub <- kmS %>% filter(outcomeId == oc)
         if (nrow(sub) == 0) next
