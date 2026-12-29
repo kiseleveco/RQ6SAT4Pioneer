@@ -15,6 +15,9 @@
 #' @param runCohorts,runDerivedCohorts Step selectors (default TRUE)
 #' @param runCharacterizationBase,runCharacterizationDerived Characterization
 #'   selectors for base (+age75+) vs derived-only cohorts (default TRUE)
+#' @param runConceptDiagnostics Separate concept-based diagnostics run on base
+#'   cohorts (index-event breakdown, inclusion stats, source concepts, orphan
+#'   concepts), merged into the shiny-app zip (default TRUE)
 #' @param runIncidenceRates,runIncidenceRatesTreatmentInitiation IR selectors
 #'   for clinical outcomes vs treatment initiation (default TRUE)
 #' @param runTimeToEvent,runTimeToEventTreatmentInitiation TTE selectors for
@@ -26,6 +29,7 @@
 execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental = TRUE,
                     runCohorts = TRUE, runDerivedCohorts = TRUE,
                     runCharacterizationBase = TRUE, runCharacterizationDerived = TRUE,
+                    runConceptDiagnostics = TRUE,
                     runIncidenceRates = TRUE, runIncidenceRatesTreatmentInitiation = TRUE,
                     runTimeToEvent = TRUE, runTimeToEventTreatmentInitiation = TRUE,
                     ageBreaks = NULL, ...) {
@@ -112,6 +116,38 @@ execute <- function(config, deathCohortId = NULL, withoutPCa = TRUE, incremental
                                                 generateOverlapCohorts = FALSE,
                                                 runBreakdownIndexEvents = TRUE,
                                                 runCohortRelationship = TRUE)
+  }
+
+  # Concept-based diagnostics as a SEPARATE run on base cohorts only (real
+  # Circe JSON - derived cohorts force these off in a shared call), exported
+  # to their own subfolder, then merged into the shiny-app zip:
+  if (runConceptDiagnostics) {
+    cdDir <- file.path(config$outputFolder, "baselineCharacteristics_conceptDiagnostics")
+    UEHCoreAnalytics::runCharacterizationAnalyses(config, studyPackage = "RQ6SAT4Pioneer",
+                                                  cohortIds = treatmentBaseIds,
+                                                  excludeCohortIds = NULL,
+                                                  settingsFile = "CharacterizationSettings.csv",
+                                                  cohortsToCreateFile = baseOnlyFile,
+                                                  runTemporalCohortCharacterization = FALSE,
+                                                  runBreakdownIndexEvents           = TRUE,
+                                                  runInclusionStatistics            = TRUE,
+                                                  runIncludedSourceConcepts         = TRUE,
+                                                  runOrphanConcepts                 = TRUE,
+                                                  runVisitContext                   = FALSE,
+                                                  runCohortRelationship             = FALSE,
+                                                  runIncidenceRate                  = FALSE,
+                                                  runTimeSeries                     = FALSE,
+                                                  exportSubFolder                   = "baselineCharacteristics_conceptDiagnostics")
+    # additional command: include these results in the zip used by the
+    # characterization shiny app (launchDiagnosticsExplorer)
+    zipFile <- file.path(config$outputFolder, "baselineCharacteristics",
+                         paste0("Results_", config$databaseId, ".zip"))
+    if (file.exists(zipFile) && dir.exists(cdDir)) {
+      utils::zip(zipFile, list.files(cdDir, pattern = "\\.csv$", full.names = TRUE), flags = "-j")
+      ParallelLogger::logInfo("Concept-diagnostics results added to zip: ", zipFile)
+    } else {
+      ParallelLogger::logWarn("Zip merge skipped: ", zipFile, " or ", cdDir, " missing")
+    }
   }
 
   # Characterization of DERIVED subcohorts only (base cohorts excluded),

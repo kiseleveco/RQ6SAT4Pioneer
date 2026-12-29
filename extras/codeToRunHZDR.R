@@ -54,6 +54,7 @@ runCohorts          <- TRUE   # generate base cohorts
 runDerivedCohorts   <- TRUE   # build index-year / age subcohorts
 runCharacterizationBase    <- TRUE   # characterization of base cohorts + age-75+
 runCharacterizationDerived <- TRUE   # characterization of derived subcohorts only
+runConceptDiagnostics     <- TRUE   # separate concept-based diagnostics run (base only), merged into shiny zip
 runIncidenceRates   <- TRUE   # IR: clinical outcomes
 runIncidenceRatesTreatmentInitiation <- TRUE   # IR: treatment initiation
 runTimeToEvent      <- TRUE   # KM: clinical outcomes
@@ -100,6 +101,7 @@ for (db in c("active_biotech", "martini", "cdm_freiburg", "cdm_munchen",
           runCohorts = runCohorts, runDerivedCohorts = runDerivedCohorts,
           runCharacterizationBase = runCharacterizationBase,
           runCharacterizationDerived = runCharacterizationDerived,
+          runConceptDiagnostics = runConceptDiagnostics,
           runIncidenceRates = runIncidenceRates,
           runIncidenceRatesTreatmentInitiation = runIncidenceRatesTreatmentInitiation,
           runTimeToEvent = runTimeToEvent,

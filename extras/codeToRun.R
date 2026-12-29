@@ -41,6 +41,7 @@ runCohorts          <- TRUE   # generate base cohorts
 runDerivedCohorts   <- TRUE   # build index-year / age subcohorts
 runCharacterizationBase    <- TRUE   # characterization of base cohorts + age-75+
 runCharacterizationDerived <- TRUE   # characterization of derived subcohorts only
+runConceptDiagnostics     <- TRUE   # separate concept-based diagnostics run (base only), merged into shiny zip
 runIncidenceRates   <- TRUE   # IR: clinical outcomes
 runIncidenceRatesTreatmentInitiation <- TRUE   # IR: treatment initiation (1926 -> treatments)
 runTimeToEvent      <- TRUE   # KM: clinical outcomes
@@ -53,6 +54,7 @@ execute(config, deathCohortId = deathCohortId, withoutPCa = runWithoutPCa, incre
         runCohorts = runCohorts, runDerivedCohorts = runDerivedCohorts,
         runCharacterizationBase = runCharacterizationBase,
         runCharacterizationDerived = runCharacterizationDerived,
+        runConceptDiagnostics = runConceptDiagnostics,
         runIncidenceRates = runIncidenceRates,
         runIncidenceRatesTreatmentInitiation = runIncidenceRatesTreatmentInitiation,
         runTimeToEvent = runTimeToEvent,
